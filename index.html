@@ -1,0 +1,403 @@
+
+		<!DOCTYPE html>
+		<html lang="en">
+		<head>
+			<meta charset="UTF-8">
+			<meta name="viewport" content="width=device-width, initial-scale=1.0">
+			
+			<style>
+body { 
+  display: flex; 
+  justify-content: center; 
+  align-items: center; 
+  height: 100vh; 
+  background-color: #f3f4f6;
+}
+.container { 
+  background: white; 
+  padding: 2rem; 
+  border-radius: 1rem; 
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); 
+  text-align: center;
+}
+</style>
+			
+			<script>
+				// INTERCEPT CONSOLE LOGS
+				const originalLog = console.log;
+				const originalWarn = console.warn;
+				const originalError = console.error;
+				const originalClear = console.clear;
+
+				function sendToParent(type, args) {
+					const message = args.map(arg => {
+						try {
+							return typeof arg === 'object' ? JSON.stringify(arg, null, 2) : String(arg);
+						} catch(e) {
+							return '[Circular Object]';
+						}
+					}).join(' ');
+					window.parent.postMessage({ type: 'console', level: type, payload: message }, '*');
+				}
+
+				console.log = (...args) => { originalLog(...args); sendToParent('log', args); };
+				console.warn = (...args) => { originalWarn(...args); sendToParent('warn', args); };
+				console.error = (...args) => { originalError(...args); sendToParent('error', args); };
+				console.clear = () => { originalClear(); window.parent.postMessage({ type: 'console-clear' }, '*'); };
+
+				window.onerror = function(message, source, lineno, colno, error) {
+					sendToParent('error', [message + (lineno ? ' (line ' + lineno + ')' : '')]);
+				};
+			</script>
+		</head>
+		<body>
+			<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ISC SYSTEM</title>
+
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<style>
+body{margin:0;background:black;color:white;font-family:Arial;overflow:hidden;}
+.page{position:absolute;width:100%;height:100%;display:none;justify-content:center;align-items:center;flex-direction:column;background:black;opacity:0;transition:0.6s;}
+.page.active{display:flex;opacity:1;}
+
+.neon{text-shadow:0 0 5px #fff,0 0 20px cyan,0 0 40px cyan;text-align:center;}
+
+.glass{
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(15px);
+border-radius:20px;
+padding:15px;
+margin:10px;
+width:90%;
+box-shadow:0 0 25px rgba(0,255,255,0.2);
+animation:fadeUp 0.6s;
+}
+
+@keyframes fadeUp{
+from{opacity:0;transform:translateY(20px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+.btn{
+background:#00ff88;
+padding:12px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+box-shadow:0 0 10px #00ff88,0 0 40px #00ff88;
+margin:5px;
+}
+
+.scroll{overflow-y:auto;height:90%;}
+input{padding:10px;margin:5px;width:80%;border-radius:10px;border:none;}
+.small{font-size:12px;opacity:0.5;}
+
+.bar{width:80%;height:10px;background:#111;border-radius:10px;overflow:hidden;}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#00ff00,#00ffff);}
+
+#card{
+width:300px;
+background:linear-gradient(135deg,#001aff,#00d9ff);
+border-radius:20px;
+padding:20px;
+text-align:center;
+box-shadow:0 0 20px #00ffff;
+}
+
+/* ====== VIDEO INTRO (TAMBAHAN) ====== */
+#introVideoBox{
+position:fixed;
+inset:0;
+background:black;
+z-index:999999;
+transition:opacity 1.5s ease;
+}
+
+#introVideoBox video{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ====== VIDEO INTRO (TAMBAHAN) ====== -->
+<div id="introVideoBox">
+  <video id="introVideo" autoplay muted>
+      <source src="https://i.imgur.com/N3669zP.mp4" type="video/mp4">
+        </video>
+        </div>
+
+        <!-- PAGE 1 -->
+        <div id="p1" class="page active">
+        <img src="https://i.imgur.com/AMiaIae.jpeg" width="120">
+        <h1 class="neon">WELCOME TO ISC</h1>
+        <p class="small">klik di mana saja untuk mulai</p>
+        </div>
+
+        <!-- LOADING 1 -->
+        <div id="p2" class="page">
+        <img src="https://i.imgur.com/AMiaIae.jpeg" width="100">
+        <p>memproses server...</p>
+        <div class="bar"><div id="bar1" class="fill"></div></div>
+        <p id="persen1">0%</p>
+        </div>
+
+        <!-- PERATURAN -->
+        <div id="p3" class="page scroll">
+
+        <div class="glass">
+          PERATURAN MARGA<br><br>
+        
+
+        📜 1. Ketentuan Umum<br><br>
+        Marga Astronomi ISC adalah divisi khusus yang berfokus pada pembahasan ilmu astronomi, luar angkasa, dan fenomena kosmik.<br><br>
+        Semua anggota wajib menjaga suasana diskusi yang serius, edukatif, dan saling menghargai.<br><br>
+        Setiap anggota dianggap telah membaca dan menyetujui seluruh peraturan yang berlaku.<br><br><br>
+
+        🚀 2. Aturan Diskusi<br><br>
+        Grup utama Marga Astronomi HANYA digunakan untuk pembahasan astronomi.<br><br>
+        Dilarang keras membahas topik di luar astronomi seperti:<br><br>
+        Chat santai / spam<br>
+        Game, hiburan, atau topik random<br>
+        Politik, SARA, atau hal sensitif lainnya<br><br>
+        👉 Grup ISC Khusus Yapping / Santai<br><br>
+        Jelas<br>
+        Relevan<br>
+        Tidak ngawur<br><br><br>
+
+        🧠 3. Kualitas Diskusi<br><br>
+        Penjelasan logis<br>
+        Fakta<br>
+        Tidak hoax<br><br><br>
+
+        ⚠️ 4. Larangan<br><br>
+        Spam<br>
+        Ganggu anggota<br>
+        Konten tidak pantas<br>
+        Toxic<br><br><br>
+
+        🔐 5. Sanksi<br><br>
+        Peringatan<br>
+        Muted<br>
+        Dikeluarkan<br><br><br>
+
+        🌠 6. Tujuan<br><br>
+        Meningkatkan pengetahuan<br>
+        Diskusi ilmiah<br>
+        Minat sains<br><br><br>
+
+        ✨ PENUTUP<br><br>
+        Bagian dari eksplorasi alam semesta 🌌
+
+        </div>
+
+        <div class="glass" style="color:red">
+          
+        Pelangaran 1 kali - teguran ringan<br><br>
+        Pelangaran 2 kali - teguran sedang<br><br>
+        Pelangaran 3 kali - teguran keras<br><br>
+        Pelangaran 4 kali - hukuman ringan<br><br>
+        Pelangaran 5 kali - hukuman berat<br><br>
+        Pelangaran 6 kali - kick
+        </div>
+
+        <div class="glass">
+          STRUKTUR ADMIN <br><br>
+        owner : HZZ<br><br>
+        Admin 1 : ranzz<br><br>
+        Admin 2 : rafa<br><br>
+        Admin 3 : exry<br><br>
+        Admin 4 : komang wahyu<br><br>
+        Admin 5 : kr?<br><br>
+        Admin 6 : hanzz
+        </div>
+
+        <div class="glass">
+          ADMIN YANG SUDAH PENSIUN<br><br>
+        - daud<br><br>
+        - EX<br><br>
+        - nort pole<br><br>
+        - zamz<br><br>
+        - kalls<br><br>
+        - safir<br><br>
+        - mahfud
+        </div>
+
+        <div class="glass">
+          MAU JOIN ISC?<br><br>
+          TAPI GA TAU CARA NYA,NAH INI ADA TUTORIAL NYA<br><br>
+      
+        STEP 1 :<br><br>
+        klik tombol seleksi di bawah<br><br><br>
+        STEP 2 :<br><br>
+        isi data lengkap<br><br><br>
+        STEP 3 :<br><br>
+        klik submit & download ID
+        </div>
+
+        <button class="btn" onclick="show('p4')">SELEKSI</button>
+
+        </div>
+
+        <!-- FORM -->
+        <div id="p4" class="page">
+       NAMA :
+        <input id="nama" placeholder="Nama">
+        UMUR :
+        <input id="umur" placeholder="Umur">
+        PROVINSI :
+        <input id="prov" placeholder="Provinsi">
+        ALASAN JOIN :
+        <input id="alasan" placeholder="Alasan Join ISC">
+        <button class="btn" onclick="kirim()">SUBMIT</button>
+        </div>
+
+        <!-- LOADING 2 -->
+        <div id="p6" class="page">
+        <img src="https://i.imgur.com/AMiaIae.jpeg" width="100">
+        <p>memproses data login...</p>
+        <div class="bar"><div id="bar2" class="fill"></div></div>
+        <p id="persen2">0%</p>
+        </div>
+
+        <!-- CARD -->
+        <div id="p5" class="page">
+        <div id="card">
+
+        <img src="https://i.imgur.com/AMiaIae.jpeg" width="60">
+
+        <h3>ISC MEMBER CARD</h3>
+
+        <p id="outNama"></p>
+        <p id="outUmur"></p>
+        <p id="outProv"></p>
+        <p id="outID"></p>
+
+        <div id="qr"></div>
+
+        </div><br><br>
+        KLIK UNTUK JOIN <br><br>
+
+        <button class="btn" onclick="download()">DOWNLOAD</button>
+        <button class="btn" onclick="https://chat.whatsapp.com/HqqG8y8nbNx3mbcOWq9Wtc?mode=gi_t">GRUP WA</button>
+        <button class="btn" onclick="https://whatsapp.com/channel/0029Vb7iSOKCnA7vCSjSLx2E">SALURAN</button>
+        <button class="btn" onclick="https://discord.gg/Qx5k7E8V">DISCORD</button>
+
+        </div>
+
+        <script>
+        (function(){emailjs.init("ASR2iPYqdQsQk6MFh");})();
+
+        document.body.onclick=()=>{
+        if(p1.classList.contains("active")){
+        show("p2");
+        loading1();
+        }
+        }
+
+        function show(id){
+        document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+        document.getElementById(id).classList.add("active");
+        }
+
+        function loading1(){
+        let p=0;
+        let int=setInterval(()=>{
+        p+=20;
+        bar1.style.width=p+"%";
+        persen1.innerText=p+"%";
+        if(p>=100){
+        clearInterval(int);
+        setTimeout(()=>show("p3"),500);
+        }
+        },700);
+        }
+
+        function kirim(){
+        let n=nama.value;
+        let u=umur.value;
+        let p=prov.value;
+        let a=alasan.value;
+
+        if(!n||!u||!p||!a){
+        alert("ISI SEMUA");
+        return;
+        }
+
+        emailjs.send("service_ae5uv6p","template_s0i76ks",{nama:n,umur:u,prov:p,alasan:a});
+
+        show("p6");
+
+        let persen=0;
+        let int=setInterval(()=>{
+        persen+=20;
+        bar2.style.width=persen+"%";
+        persen2.innerText=persen+"%";
+
+        if(persen>=100){
+        clearInterval(int);
+
+        let id="ISC-"+Math.floor(Math.random()*999999);
+
+        outNama.innerText="Nama : "+n;
+        outUmur.innerText="Umur : "+u;
+        outProv.innerText="Prov : "+p;
+        outID.innerText="ID : "+id;
+
+        qr.innerHTML="";
+        new QRCode(qr,{text:id,width:100,height:100});
+
+        setTimeout(()=>show("p5"),500);
+        }
+        },700);
+        }
+
+        function download(){
+          html2canvas(document.getElementById("card")).then(canvas=>{
+            let a = document.createElement("a");
+              a.href = canvas.toDataURL("image/png");
+                a.download = "ISC_ID.png";
+                  a.click();
+                  });
+                  }
+        
+
+        /* ====== VIDEO INTRO SCRIPT (TAMBAHAN) ====== */
+        const intro = document.getElementById("introVideoBox");
+        const vid = document.getElementById("introVideo");
+
+        vid.addEventListener("ended", ()=>{
+        intro.style.opacity="0";
+        setTimeout(()=>intro.remove(),1500);
+        });
+        </script>
+
+        </body>
+        </html>
+			<script>
+				try {
+					
+const btn = document.getElementById('btn');
+if (btn) {
+  btn.addEventListener('click', () => {
+    alert('Button clicked! 🚀');
+  });
+}
+
+				} catch (err) {
+					console.error(err.message || err);
+				}
+			</script>
+		</body>
+		</html>
+	
